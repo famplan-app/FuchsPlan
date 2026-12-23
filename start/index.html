@@ -26,7 +26,7 @@ a{color:inherit}
 .nav img{width:42px;height:42px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .nav b{color:var(--m)}
 .hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;margin-top:30px}
-.kick{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.kick{font-weight:800;font-size:17px;letter-spacing:.01em;color:var(--m)}
 h1{font-size:clamp(34px,6vw,58px);line-height:1.04;font-weight:900;letter-spacing:-.02em;margin:10px 0 14px}
 h1 span{color:var(--m)}
 .lead{font-size:18px;opacity:.92;max-width:530px}
@@ -89,15 +89,15 @@ footer{padding:30px 0 44px;color:var(--sub);font-size:14px;text-align:center}
   <div class="nav"><img src="img/icon-192.png" alt=""><span>Fuchs<b>Plan</b></span></div>
   <div class="hgrid">
    <div>
-    <div class="kick">Einkaufsliste · Familie · Jeder Laden</div>
-    <h1>Deine Einkaufsliste –<br><span>sortiert nach deinem Markt.</span></h1>
+    <div class="kick">Dein schlauer Weg durch jeden Laden.</div>
+    <h1>Deine Einkaufsliste&nbsp;–<br><span>sortiert nach deinem Markt.</span></h1>
     <p class="lead">Sag „Alexa, setz Milch auf die Liste“ oder tipp es ein. FuchsPlan sortiert alles in der Reihenfolge, in der du durch deinen Laden läufst. Die ganze Familie sieht dieselbe Liste, live auf dem Handy.</p>
     <div class="cta">
      <a class="btn pri" href="https://github.com/famplan-app/einkaufsliste-updates/raw/main/Einkaufsliste.apk">
       <span class="ic">📲</span><span>App für Android laden<small>APK · kostenlos · ohne Werbung</small></span></a>
      <a class="btn sec" href="../">
       <span class="ic">🍏</span><span>Im Browser nutzen<small>für iPhone, Tablet &amp; PC, ohne Installation</small></span></a>
-     <div class="note" id="ver">Dein schlauer Weg durch jeden Laden. 🦊</div>
+     <div class="note" id="ver">Kostenlos · ohne Werbung 🦊</div>
     </div>
    </div>
    <div class="art">
@@ -179,7 +179,7 @@ footer{padding:30px 0 44px;color:var(--sub);font-size:14px;text-align:center}
 </footer>
 <script>
 fetch('https://raw.githubusercontent.com/famplan-app/einkaufsliste-updates/main/version.json').then(r=>r.json()).then(v=>{
-  if(v&&v.versionName)document.getElementById('ver').textContent='Version '+v.versionName+' · Dein schlauer Weg durch jeden Laden. 🦊';}).catch(()=>{});
+  if(v&&v.versionName)document.getElementById('ver').textContent='Version '+v.versionName+' · kostenlos · ohne Werbung 🦊';}).catch(()=>{});
 </script>
 </body>
 </html>
