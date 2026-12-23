@@ -81,6 +81,7 @@ function viewLogin() {
   $app.innerHTML = head('Deine Einkaufsliste – sortiert nach deinem Markt.') + `
   <form class="card" id="login"><h2>Anmelden</h2>
     <p class="muted small">Mit demselben Konto wie in der Android-App – oder ohne Konto, nur mit dem Familien-Code.</p>
+    <p class="small"><a href="start/">🦊 Was ist FuchsPlan?</a></p>
     <label for="em">E-Mail</label><input id="em" type="email" autocomplete="username" required>
     <label for="pw">Passwort</label><input id="pw" type="password" autocomplete="current-password" required>
     <p class="err small">${esc(msg)}</p>

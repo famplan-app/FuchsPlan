@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FuchsPlan – Deine Einkaufsliste, sortiert nach deinem Markt</title>
+<meta name="description" content="FuchsPlan sortiert eure Einkaufsliste nach dem Laden, in dem ihr gerade steht – für die ganze Familie, live. Kostenlos für Android und im Browser fürs iPhone.">
+<meta property="og:title" content="FuchsPlan – Deine Einkaufsliste, sortiert nach deinem Markt">
+<meta property="og:description" content="Dein schlauer Weg durch jeden Laden. Kostenlos für Android und im Browser.">
+<meta property="og:image" content="https://famplan-app.github.io/FuchsPlan/start/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://famplan-app.github.io/FuchsPlan/start/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12172b">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+:root{--m:#4dd0a1;--m2:#2bb589;--navy:#12172b;--navy2:#1c2340;--ink:#151a2e;--sub:#5a6178;--bg:#f5f7f6;--card:#fff;--line:#e2e8e5;--sun:#ffd45c}
+@media (prefers-color-scheme:dark){:root{--ink:#eef1f8;--sub:#a7aec6;--bg:#0e1222;--card:#181e36;--line:#283052}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}html,body{overflow-x:hidden;max-width:100%}
+body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+/* Kopf */
+.hero{background:radial-gradient(650px 480px at 90% 5%,rgba(77,208,161,.35),transparent 60%),radial-gradient(500px 400px at 0% 100%,rgba(255,212,92,.12),transparent 60%),linear-gradient(160deg,#1a2244,var(--navy) 60%);color:#fff;padding:22px 0 0;overflow:hidden}
+.nav{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px}
+.nav img{width:42px;height:42px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.nav b{color:var(--m)}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;margin-top:30px}
+.kick{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.04;font-weight:900;letter-spacing:-.02em;margin:10px 0 14px}
+h1 span{color:var(--m)}
+.lead{font-size:18px;opacity:.92;max-width:530px}
+.cta{display:flex;flex-direction:column;gap:12px;margin:26px 0 30px;max-width:450px}
+.btn{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:18px;padding:15px 20px;font-weight:800;font-size:18px;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn small{display:block;font-weight:600;font-size:13px;opacity:.75}
+.btn .ic{font-size:28px;line-height:1}
+.btn.pri{background:var(--m);color:#0b2a1f;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.btn.sec{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.note{font-size:13px;opacity:.75}
+/* Handy im Kopf */
+.art{position:relative;align-self:end;display:flex;justify-content:center;padding-top:20px}
+.phone{width:min(330px,82vw);border-radius:40px 40px 0 0;background:#05070f;padding:12px 12px 0;box-shadow:0 -10px 60px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.08)}
+.phone img{display:block;width:100%;border-radius:30px 30px 0 0;aspect-ratio:9/14;object-fit:cover;object-position:top}
+.bub{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;font-weight:800;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center;white-space:nowrap;animation:float 5s ease-in-out infinite}
+.bub small{display:block;font-weight:600;color:#5a6178;font-size:12px}
+.bub.b1{left:-6px;top:90px}.bub.b2{right:-10px;top:230px;animation-delay:-2.5s}.bub.b3{left:4px;bottom:60px;animation-delay:-1.2s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.bub{animation:none}}
+/* Abschnitte */
+section{padding:56px 0}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.015em;line-height:1.1;margin-bottom:10px}
+.sub{color:var(--sub);font-size:17px;max-width:640px}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.f .ph{border-radius:18px;overflow:hidden;background:#05070f;padding:6px;aspect-ratio:9/13}
+.f .ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:13px;display:block}
+.f h3{font-size:18px;font-weight:800}
+.f p{color:var(--sub);font-size:15px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.h{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.h .e{font-size:34px;line-height:1;margin-bottom:10px}
+.h b{display:block;font-size:17px;margin-bottom:4px}.h p{color:var(--sub);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px;counter-reset:s}
+.st{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.st:before{counter-increment:s;content:counter(s);display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--m);color:#0b2a1f;font-weight:900;align-items:center;justify-content:center;margin-bottom:10px}
+.st b{display:block;margin-bottom:4px}.st p{color:var(--sub);font-size:15px}
+.ios{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px;margin-top:18px;color:var(--sub)}
+.ios img{width:110px;border-radius:16px;border:5px solid #05070f;flex:0 0 auto}
+.ios b{color:var(--ink)}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:12px}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:22px;line-height:1;color:var(--m2)}
+details[open] summary:after{content:'–'}
+details p{color:var(--sub);margin-top:10px}
+.final{background:radial-gradient(500px 300px at 100% 0%,rgba(77,208,161,.35),transparent 60%),linear-gradient(160deg,#1a2244,var(--navy));color:#fff;border-radius:28px;padding:34px 24px;text-align:center}
+.final .cta{margin:22px auto 0;text-align:left}
+footer{padding:30px 0 44px;color:var(--sub);font-size:14px;text-align:center}
+@media (max-width:860px){.hgrid{grid-template-columns:1fr}.feat{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}}
+@media (max-width:520px){.feat{gap:12px}.f{padding:10px;border-radius:18px}.f h3{font-size:16px}.f p{font-size:14px}.steps{grid-template-columns:1fr}.cta{max-width:none}
+ .bub{font-size:12.5px;padding:8px 11px}.bub.b1{left:0}.bub.b2{right:0}.ios{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="nav"><img src="img/icon-192.png" alt=""><span>Fuchs<b>Plan</b></span></div>
+  <div class="hgrid">
+   <div>
+    <div class="kick">Einkaufsliste · Familie · Jeder Laden</div>
+    <h1>Deine Einkaufsliste –<br><span>sortiert nach deinem Markt.</span></h1>
+    <p class="lead">Sag „Alexa, setz Milch auf die Liste“ oder tipp es ein. FuchsPlan sortiert alles in der Reihenfolge, in der du durch deinen Laden läufst. Die ganze Familie sieht dieselbe Liste, live auf dem Handy.</p>
+    <div class="cta">
+     <a class="btn pri" href="https://github.com/famplan-app/einkaufsliste-updates/raw/main/Einkaufsliste.apk">
+      <span class="ic">📲</span><span>App für Android laden<small>APK · kostenlos · ohne Werbung</small></span></a>
+     <a class="btn sec" href="../">
+      <span class="ic">🍏</span><span>Im Browser nutzen<small>für iPhone, Tablet &amp; PC, ohne Installation</small></span></a>
+     <div class="note" id="ver">Dein schlauer Weg durch jeden Laden. 🦊</div>
+    </div>
+   </div>
+   <div class="art">
+    <div class="phone"><img src="img/liste.jpg" alt="FuchsPlan: Einkaufsliste sortiert für Rewe, Obst &amp; Gemüse zuerst"></div>
+    <div class="bub b1">🥦 <span>Obst &amp; Gemüse zuerst<small>wie im Laden</small></span></div>
+    <div class="bub b2">✅ <span>Mama hat Milch geholt<small>gerade eben</small></span></div>
+    <div class="bub b3">🗣️ <span>„Alexa, Brot auf die Liste“</span></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section>
+  <div class="wrap">
+   <h2>Nie wieder dreimal durch den Laden.</h2>
+   <p class="sub">Kein Zettel, der zu Hause liegt, keine Liste quer durcheinander und kein „Hast du an Butter gedacht?“ mehr: Ein Plan für den ganzen Einkauf.</p>
+   <div class="feat">
+    <div class="f"><div class="ph"><img src="img/liste.jpg" alt="Liste nach Bereichen sortiert" loading="lazy"></div><h3>Sortiert wie dein Markt</h3><p>Obst, Brot, Kühlregal … in genau der Reihenfolge, in der du durch deinen Laden gehst.</p></div>
+    <div class="f"><div class="ph"><img src="img/start.jpg" alt="Startseite mit Ich bin gerade bei" loading="lazy"></div><h3>„Ich bin gerade bei …“</h3><p>Markt antippen, und die Liste stellt sich auf diesen Laden um. Rewe, Aldi, Netto oder dein Lieblingsmarkt.</p></div>
+    <div class="f"><div class="ph"><img src="img/laeden.jpg" alt="Läden und Listen" loading="lazy"></div><h3>Jeder Laden, eigene Liste</h3><p>Drogerie, Apotheke, Baumarkt: Was wohin gehört, landet automatisch an der richtigen Stelle.</p></div>
+    <div class="f"><div class="ph"><img src="img/iphone.jpg" alt="FuchsPlan im Browser auf dem iPhone" loading="lazy"></div><h3>Auch fürs iPhone</h3><p>Die Familie mit iPhone nutzt einfach die Browser-Version und sieht dieselbe Liste.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section style="padding-top:0">
+  <div class="wrap">
+   <h2>So einfach geht’s</h2>
+   <div class="how">
+    <div class="h"><div class="e">🗣️</div><b>Draufsetzen</b><p>Per Alexa, per Tipp oder über das Widget. Schreibst du „Apfel und Butter“, werden es zwei Einträge.</p></div>
+    <div class="h"><div class="e">🛒</div><b>Losgehen</b><p>Im Laden „Ich bin gerade bei …“ wählen. Die Liste ist sortiert, du hakst einfach von oben nach unten ab.</p></div>
+    <div class="h"><div class="e">👨‍👩‍👧</div><b>Zusammen einkaufen</b><p>Mit dem Familien-Code sieht jeder sofort, was fehlt und wer schon was geholt hat.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="install" style="padding-top:0">
+  <div class="wrap">
+   <h2>So installierst du die Android-App</h2>
+   <p class="sub">FuchsPlan gibt es (noch) nicht im Play Store, deshalb lädst du die App hier direkt. Das dauert eine Minute.</p>
+   <div class="steps">
+    <div class="st"><b>Herunterladen</b><p>Oben auf „App für Android laden“ tippen. Eine Warnung beim Download mit „Trotzdem herunterladen“ bestätigen.</p></div>
+    <div class="st"><b>Öffnen</b><p>Nach dem Download auf „Öffnen“ tippen oder die Datei unter „Downloads“ antippen.</p></div>
+    <div class="st"><b>Einmalig erlauben</b><p>Fragt Android nach „Unbekannte Apps installieren“: für den Browser bzw. „Dateien“ einschalten und zurück.</p></div>
+    <div class="st"><b>Installieren</b><p>„Installieren“ tippen, App öffnen, und los geht’s. Neue Versionen meldet die App von selbst.</p></div>
+   </div>
+   <div class="ios"><img src="img/iphone.jpg" alt=""><div><b>🍏 iPhone?</b> Öffne die <a href="../">Browser-Version</a> in Safari und tippe auf <b>Teilen ⬆︎ → „Zum Home-Bildschirm“</b>. Dann liegt FuchsPlan wie eine App auf dem Startbildschirm. Anmelden mit demselben Konto oder einfach mit dem Familien-Code.</div></div>
+  </div>
+ </section>
+
+ <section style="padding-top:0">
+  <div class="wrap">
+   <h2>Häufige Fragen</h2>
+   <details><summary>Kostet FuchsPlan etwas?</summary><p>Nein. FuchsPlan ist kostenlos und ohne Werbung.</p></details>
+   <details><summary>Brauche ich Alexa?</summary><p>Nein. Mit Alexa landet alles, was ihr sagt, automatisch in der Liste. Ohne Alexa nutzt ihr die eigene Familienliste und tragt direkt in der App oder im Browser ein.</p></details>
+   <details><summary>Sieht die ganze Familie dieselbe Liste?</summary><p>Ja. Über den Familien-Code sind alle Handys verbunden. Was einer abhakt, ist bei allen sofort weg, und im Verlauf seht ihr, wer was geholt hat.</p></details>
+   <details><summary>Woher weiß FuchsPlan, wie mein Laden aufgebaut ist?</summary><p>Für viele Märkte gibt es eine fertige Reihenfolge. Ihr könnt die Bereiche aber auch selbst sortieren, so wie ihr durch euren Laden lauft. Das merkt sich FuchsPlan pro Markt.</p></details>
+   <details><summary>Ist die APK sicher?</summary><p>Die App ist von uns signiert und frei von Werbung. Android warnt bei jeder App, die nicht aus dem Play Store kommt. Das ist normal.</p></details>
+  </div>
+ </section>
+
+ <section style="padding-top:0">
+  <div class="wrap">
+   <div class="final">
+    <h2>Probier’s aus. Kostenlos.</h2>
+    <p style="opacity:.9">In zwei Minuten eingerichtet, und der nächste Einkauf geht doppelt so schnell.</p>
+    <div class="cta">
+     <a class="btn pri" href="https://github.com/famplan-app/einkaufsliste-updates/raw/main/Einkaufsliste.apk"><span class="ic">📲</span><span>App für Android laden<small>APK · kostenlos</small></span></a>
+     <a class="btn sec" href="../"><span class="ic">🍏</span><span>Im Browser nutzen<small>iPhone, Tablet &amp; PC</small></span></a>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div>© FuchsPlan · Dein schlauer Weg durch jeden Laden 🦊</div>
+</footer>
+<script>
+fetch('https://raw.githubusercontent.com/famplan-app/einkaufsliste-updates/main/version.json').then(r=>r.json()).then(v=>{
+  if(v&&v.versionName)document.getElementById('ver').textContent='Version '+v.versionName+' · Dein schlauer Weg durch jeden Laden. 🦊';}).catch(()=>{});
+</script>
+</body>
+</html>
