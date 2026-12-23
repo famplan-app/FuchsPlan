@@ -74,11 +74,11 @@ const logo = `<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect wid
 const head = (sub) => `<div class="top">${logo}<div><h1>FuchsPlan</h1><div class="muted small">${sub}</div></div></div>`;
 
 function viewSetup() {
-  $app.innerHTML = head('Web-Version') + `<div class="card"><h2>Noch nicht eingerichtet</h2>
+  $app.innerHTML = head('Dein schlauer Weg durch jeden Laden.') + `<div class="card"><h2>Noch nicht eingerichtet</h2>
   <p class="muted">Der Admin muss einmal den Firebase-Web-Zugang in <code>config.js</code> eintragen.</p></div>`;
 }
 function viewLogin() {
-  $app.innerHTML = head('Eure Einkaufsliste – auch ohne Alexa') + `
+  $app.innerHTML = head('Deine Einkaufsliste – sortiert nach deinem Markt.') + `
   <form class="card" id="login"><h2>Anmelden</h2>
     <p class="muted small">Mit demselben Konto wie in der Android-App – oder ohne Konto, nur mit dem Familien-Code.</p>
     <label for="em">E-Mail</label><input id="em" type="email" autocomplete="username" required>
