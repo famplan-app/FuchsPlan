@@ -70,7 +70,7 @@ function setQty(it, n) {
 function clearDone(m) { const ch = {}; m.items.filter(i => i.c).forEach(i => { ch['item:' + i.id] = DELETED; }); put(ch); }
 
 // ---------- Ansichten ----------
-const logo = `<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#4FD1A5"/><g transform="translate(6 6) scale(1.5)"><path d="M3.2,3.6L8.2,8h7.6l5,-4.4 -0.5,7 1.7,2.2 -4.4,1.8L12,20.2l-5.6,-5.6L2,12.8l1.7,-2.2Z" fill="#111"/><path d="M5.6,6.6L7.4,9.4 8.4,8.4Z M18.4,6.6L16.6,9.4 15.6,8.4Z" fill="#4FD1A5"/><path d="M7.8,11l1.9,0.8 M16.2,11l-1.9,0.8" stroke="#4FD1A5" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="17.9" r="1.05" fill="#4FD1A5"/></g></svg>`;
+const logo = `<img class="logo" src="icon-192.png" alt="">`;
 const head = (sub) => `<div class="top">${logo}<div><h1>FuchsPlan</h1><div class="muted small">${sub}</div></div></div>`;
 
 function viewSetup() {
