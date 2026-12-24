@@ -95,6 +95,16 @@
       "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/h8.jpg",
       "titel": "Hilf deiner Stadt einkaufen.",
       "text": "Märkte finden & teilen – ein Beitrag hilft allen."
+    },
+    {
+      "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/o1.jpg",
+      "titel": "Steht auf der Liste. Ist im Angebot.",
+      "text": "Angebote als Banner und direkt am Eintrag – automatisch für Penny, Kaufland & Aldi Nord."
+    },
+    {
+      "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/o2.jpg",
+      "titel": "Angebote, ohne zu suchen.",
+      "text": "Alle Treffer für deine Liste auf einen Blick – für deine eigenen Märkte."
     }
   ],
   "iphone_anleitung": [
@@ -110,6 +120,11 @@
       "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r7.mp4",
       "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r7.jpg",
       "titel": "8 Gründe für FuchsPlan"
+    },
+    {
+      "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r8.mp4",
+      "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r8.jpg",
+      "titel": "Sparen, ohne zu suchen"
     },
     {
       "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r1.mp4",
