@@ -1,0 +1,100 @@
+{
+ "app": "FuchsPlan",
+ "slogan": "Deine Einkaufsliste – sortiert nach deinem Markt.",
+ "slogan2": "Dein schlauer Weg durch jeden Laden.",
+ "kurz": "Die Einkaufsliste für die ganze Familie: sortiert sich nach dem Supermarkt, in dem du gerade stehst, und erinnert dich, wenn du am Laden bist. Kostenlos, ohne Werbung – Android-App und iPhone im Browser.",
+ "logo": "https://famplan-app.github.io/FuchsPlan/werbung/logo.png",
+ "farben": {
+  "navy": "#12172B",
+  "flaeche": "#1E2542",
+  "minze": "#4FD1A5"
+ },
+ "links": {
+  "website": "https://famplan-app.github.io/FuchsPlan/start/",
+  "instagram": "https://www.instagram.com/fuchsplan/",
+  "apk": "https://github.com/famplan-app/einkaufsliste-updates/raw/main/Einkaufsliste.apk",
+  "iphone": "https://famplan-app.github.io/FuchsPlan/"
+ },
+ "bilder": [
+  {
+   "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/werbebild.jpg",
+   "titel": "FuchsPlan",
+   "text": "Deine Einkaufsliste – sortiert nach deinem Markt. Kostenlos, ohne Werbung, Android-App & iPhone im Browser."
+  },
+  {
+   "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/p1.jpg",
+   "titel": "Schluss mit Zettelchaos",
+   "text": "FuchsPlan sortiert eure Einkaufsliste so, wie euer Supermarkt aufgebaut ist. Obst zuerst, Kühlregal zum Schluss."
+  },
+  {
+   "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/p3.jpg",
+   "titel": "Kein Hin und Her mehr",
+   "text": "„Ich bin gerade bei …“ antippen – die Liste stellt sich auf euren Laden um: Rewe, Aldi, Netto, dm oder euer Lieblingsmarkt."
+  },
+  {
+   "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/p4.jpg",
+   "titel": "Eine Liste für die Familie",
+   "text": "Mit dem Familien-Code sehen alle Handys dieselbe Liste, live. Im Verlauf seht ihr, wer was geholt hat."
+  },
+  {
+   "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/p2.jpg",
+   "titel": "Alexa sagen – fertig",
+   "text": "„Alexa, setz Milch auf die Liste.“ FuchsPlan packt es in den richtigen Bereich. Ohne Alexa geht's auch."
+  },
+  {
+   "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/s1.jpg",
+   "titel": "Erinnert dich am Laden",
+   "text": "Beim Ankommen: „Du bist bei Lidl – 3 Sachen auf der Liste“. Beim Rausgehen: „Nicht vergessen: Milch“."
+  },
+  {
+   "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/s2.jpg",
+   "titel": "Widget",
+   "text": "Die Liste auf dem Startbildschirm – abhaken, ohne die App zu öffnen."
+  },
+  {
+   "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/p5.jpg",
+   "titel": "Auch fürs iPhone",
+   "text": "Android als App, iPhone einfach im Browser – „Zum Home-Bildschirm“. Alle sehen dieselbe Liste."
+  }
+ ],
+ "iphone_anleitung": [
+  "https://famplan-app.github.io/FuchsPlan/werbung/bilder/iphone-1.jpg",
+  "https://famplan-app.github.io/FuchsPlan/werbung/bilder/iphone-2.jpg",
+  "https://famplan-app.github.io/FuchsPlan/werbung/bilder/iphone-3.jpg",
+  "https://famplan-app.github.io/FuchsPlan/werbung/bilder/iphone-4.jpg",
+  "https://famplan-app.github.io/FuchsPlan/werbung/bilder/iphone-5.jpg",
+  "https://famplan-app.github.io/FuchsPlan/werbung/bilder/iphone-6.jpg"
+ ],
+ "reels": [
+  {
+   "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r1.mp4",
+   "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r1.jpg",
+   "titel": "Einkaufen, aber schlau"
+  },
+  {
+   "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r6.mp4",
+   "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r6.jpg",
+   "titel": "Dein Laden denkt mit"
+  },
+  {
+   "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r5.mp4",
+   "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r5.jpg",
+   "titel": "Supermarkt anlegen & Pin setzen"
+  },
+  {
+   "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r4.mp4",
+   "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r4.jpg",
+   "titel": "Android + iPhone = eine Liste"
+  },
+  {
+   "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r2.mp4",
+   "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r2.jpg",
+   "titel": "Eine Liste. Jedes Handy."
+  },
+  {
+   "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r3.mp4",
+   "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r3.jpg",
+   "titel": "So sieht's aus"
+  }
+ ]
+}
