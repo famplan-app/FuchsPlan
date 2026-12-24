@@ -17,6 +17,16 @@
   },
   "bilder": [
     {
+      "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/x1.jpg",
+      "titel": "Alle Läden. Ein Widget.",
+      "text": "Das Widget zeigt alle Läden in einer Liste – jeder mit Logo, darunter die Sachen."
+    },
+    {
+      "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/x2.jpg",
+      "titel": "Neuer Laden? Karte zeigt’s.",
+      "text": "Filialen in der Nähe auf der Karte – anhaken, fertig, Pin sitzt."
+    },
+    {
       "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/werbebild.jpg",
       "titel": "FuchsPlan",
       "text": "Deine Einkaufsliste – sortiert nach deinem Markt. Kostenlos, ohne Werbung, Android-App & iPhone im Browser."
@@ -116,6 +126,16 @@
     "https://famplan-app.github.io/FuchsPlan/werbung/bilder/iphone-6.jpg"
   ],
   "reels": [
+    {
+      "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r10.mp4",
+      "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r10.jpg",
+      "titel": "Alles auf einen Blick"
+    },
+    {
+      "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r11.mp4",
+      "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r11.jpg",
+      "titel": "Neuer Laden? Mit Karte."
+    },
     {
       "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r7.mp4",
       "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r7.jpg",
