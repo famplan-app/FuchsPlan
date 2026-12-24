@@ -161,5 +161,8 @@
       "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r3.jpg",
       "titel": "So sieht's aus"
     }
-  ]
+  ],
+  "on": true,
+  "ad": true,
+  "adId": "fuchsplan-2026-12"
 }
