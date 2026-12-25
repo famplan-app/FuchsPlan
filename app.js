@@ -146,7 +146,7 @@ function render() {
     areaIds.map(a => { const list = byArea[a].sort((x, y) => x.c - y.c); const ar = area(a);
       return `<section class="card area"><h2><span aria-hidden="true">${esc(ar.emoji)}</span>${esc(ar.title)} <span class="muted small">(${list.filter(i => !i.c).length})</span></h2>${list.map(row).join('')}</section>`; }).join('') +
     (done ? `<p class="center"><button class="btn ghost small" id="clear">${done} erledigte entfernen</button></p>` : '') +
-    `<p class="center small muted"><a href="siri.html?code=${esc(code)}">🎙️ Siri</a> · <a href="alexa.html?code=${esc(code)}">🗣️ Alexa verbinden</a> · <a href="#" id="out">Abmelden</a> · <a href="#" id="other">Anderer Code</a></p>
+    `<p class="center small muted"><a href="siri.html?code=${esc(code)}">🎙️ Mit Siri hinzufügen</a> · <a href="#" id="out">Abmelden</a> · <a href="#" id="other">Anderer Code</a></p>
     <div class="add"><form id="add"><input id="txt" placeholder="Was fehlt? z. B. Milch, Brot" autocomplete="off" enterkeyhint="send" aria-label="Neuer Eintrag"><button class="btn" aria-label="Hinzufügen">＋</button></form></div>`;
   const find = (id) => m.items.find(i => i.id === id);
   $app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => toggle(find(b.dataset.t)));
