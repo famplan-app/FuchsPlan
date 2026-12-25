@@ -17,6 +17,21 @@
   },
   "bilder": [
     {
+      "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/x3.jpg",
+      "titel": "Wer kauft gerade ein?",
+      "text": "Einer im Laden – die Familie sieht es und kann noch schnell was draufsetzen."
+    },
+    {
+      "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/x4.jpg",
+      "titel": "Vorrat & Rezepte",
+      "text": "Knappes und alle Zutaten mit einem Tipp auf die Einkaufsliste."
+    },
+    {
+      "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/x5.jpg",
+      "titel": "Deine Idee zählt.",
+      "text": "Feedback direkt in der App – wir lesen alles und bauen es ein."
+    },
+    {
       "bild": "https://famplan-app.github.io/FuchsPlan/werbung/bilder/x1.jpg",
       "titel": "Alle Läden. Ein Widget.",
       "text": "Das Widget zeigt alle Läden in einer Liste – jeder mit Logo, darunter die Sachen."
@@ -126,6 +141,21 @@
     "https://famplan-app.github.io/FuchsPlan/werbung/bilder/iphone-6.jpg"
   ],
   "reels": [
+    {
+      "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r12.mp4",
+      "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r12.jpg",
+      "titel": "Wer kauft gerade ein?"
+    },
+    {
+      "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r13.mp4",
+      "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r13.jpg",
+      "titel": "Vorrat & Rezepte"
+    },
+    {
+      "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r14.mp4",
+      "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r14.jpg",
+      "titel": "Deine Idee zählt"
+    },
     {
       "video": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r10.mp4",
       "vorschau": "https://famplan-app.github.io/FuchsPlan/werbung/reels/r10.jpg",
