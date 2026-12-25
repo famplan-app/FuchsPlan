@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12172B">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>FuchsPlan · Siri</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.big{font-size:64px;text-align:center;margin:18px 0 4px}
+.ok{font-size:26px;font-weight:800;text-align:center;margin:0}
+.items{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.items span{background:#183236;border:1.5px solid var(--mint);color:var(--text);border-radius:999px;padding:6px 14px;font-weight:700}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+ol.steps li{counter-increment:s;display:flex;gap:12px;margin:14px 0;align-items:flex-start}
+ol.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--mint);color:#0B1A14;font-weight:900;display:grid;place-items:center}
+.act{display:inline-block;background:#2a3256;border-radius:10px;padding:2px 9px;font-weight:700;white-space:nowrap}
+.url{font:13px/1.4 ui-monospace,Menlo,monospace;background:#141A31;border:1.5px solid var(--line);border-radius:14px;padding:12px;overflow-wrap:anywhere;margin:8px 0}
+.var{background:#3B82F6;color:#fff;border-radius:6px;padding:0 6px;font-family:-apple-system,system-ui,sans-serif;font-weight:700}
+.say{font-size:20px;font-weight:800;text-align:center;margin:6px 0}
+</style>
+</head>
+<body>
+<main id="app"><p class="muted center">Einen Moment …</p></main>
+<script type="module" src="siri.js"></script>
+</body>
+</html>
