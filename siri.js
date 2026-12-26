@@ -32,6 +32,16 @@ async function add(code, parts) {
   const snap = await fs.getDoc(ref);
   if (!snap.exists()) throw new Error('Diesen Familien-Code gibt es nicht.');
   const now = Date.now(), d = {}, ts = {};
+  const doc = snap.data().d || {};
+  if (doc.listMode === 'alexa') {
+    // Familie nutzt Alexa: Auftrag an das Alexa-Handy (wie die Web-App)
+    let dev = localStorage.getItem('lf_dev'); if (!dev) { dev = 'web' + now.toString(36) + Math.floor(1000 + Math.random() * 9000); localStorage.setItem('lf_dev', dev); }
+    const doneSet = new Set(String(doc.reqDone || '').split(',').filter(Boolean));
+    let mine = []; try { mine = JSON.parse(doc['req:' + dev] || '[]').filter(q => !doneSet.has(q.r)); } catch {}
+    parts.forEach((p, i) => mine.push({ r: (now + i).toString(36) + Math.floor(1000 + Math.random() * 9000), op: 'add', id: '', n: p, to: '', t: now + i }));
+    d['req:' + dev] = JSON.stringify(mine.slice(-200)); ts['req:' + dev] = now;
+    return fs.setDoc(ref, { d, ts }, { merge: true });
+  }
   parts.forEach((p, i) => {
     const id = 'o' + (now + i).toString(36) + Math.floor(100 + Math.random() * 900);
     d['item:' + id] = JSON.stringify({ n: p, c: false, v: 1 }); ts['item:' + id] = now;

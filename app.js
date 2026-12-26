@@ -1,4 +1,4 @@
-// FuchsPlan fürs iPhone (und jeden Browser): die eigene Familienliste ohne Alexa.
+// FuchsPlan fürs iPhone (und jeden Browser): die Familienliste – eigene Liste oder gespiegelte Alexa-Liste.
 // Gleiche Daten wie die Android-App: Firestore einkauf/{code}, Felder d (Schlüssel → Text) und ts (Zeitstempel).
 import { FIREBASE } from './config.js';
 import { categorize, itemKey, qty, CATS } from './cat.js';
@@ -20,11 +20,36 @@ let unsub = null;
 let msg = '';
 const demo = new URLSearchParams(location.search).has('demo');
 
+// ---------- Alexa-Spiegel ----------
+// Führt die Familie ihre Liste bei Alexa, legt ein Android-Handy mit Alexa sie unter d.alexa ab.
+// Änderungen von hier gehen als Aufträge unter d["req:<gerät>"]; das Handy führt sie bei Alexa aus (d.reqDone).
+let devId = LS.get('dev'); if (!devId) { devId = 'web' + Date.now().toString(36) + Math.floor(1000 + Math.random() * 9000); LS.set('dev', devId); }
+const mirrorOn = () => data.d.listMode === 'alexa';
+const reqId = () => Date.now().toString(36) + Math.floor(1000 + Math.random() * 9000);
+function myReqs() {
+  const done = new Set(String(data.d.reqDone || '').split(',').filter(Boolean));
+  return parse('req:' + devId, []).filter(q => !done.has(q.r));
+}
+function sendReqs(add) { put({ ['req:' + devId]: JSON.stringify([...myReqs(), ...add].slice(-200)) }); }
+const req = (op, it, extra = {}) => ({ r: reqId(), op, id: it ? it.id : '', n: it ? it.name : '', to: '', t: Date.now(), ...extra });
+function mirrorItems() {
+  let l = parse('alexa', []).map(o => ({ id: o.id, name: o.n, c: !!o.c, v: o.v || 1 }));
+  myReqs().sort((a, b) => a.t - b.t).forEach(q => {
+    const hit = (i) => i.id === q.id || (String(q.id).startsWith('m') && itemKey(i.name) === itemKey(q.n));
+    if (q.op === 'add') { if (!l.some(i => !i.c && itemKey(i.name) === itemKey(q.n))) l = [...l, { id: 'm' + q.r, name: q.n, c: false, v: 1 }]; }
+    else if (q.op === 'done') l = l.map(i => hit(i) ? { ...i, c: true } : i);
+    else if (q.op === 'undo') l = l.map(i => hit(i) ? { ...i, c: false } : i);
+    else if (q.op === 'del') l = l.filter(i => !hit(i));
+    else if (q.op === 'ren') l = l.map(i => hit(i) ? { ...i, name: q.to } : i);
+  });
+  return l;
+}
+
 // ---------- Daten lesen ----------
 function parse(k, def) { try { const v = data.d[k]; return v && v !== DELETED ? JSON.parse(v) : def; } catch { return def; } }
 function model() {
   const d = data.d;
-  const items = Object.keys(d).filter(k => k.startsWith('item:') && d[k] !== DELETED).map(k => {
+  const items = mirrorOn() ? mirrorItems() : Object.keys(d).filter(k => k.startsWith('item:') && d[k] !== DELETED).map(k => {
     try { const o = JSON.parse(d[k]); return { id: k.slice(5), name: o.n, c: !!o.c, v: o.v || 1 }; } catch { return null; }
   }).filter(Boolean).sort((a, b) => a.id.localeCompare(b.id));
   const custom = parse('areas', []);
@@ -55,6 +80,7 @@ async function put(changes) {
 const itemJson = (it) => JSON.stringify({ n: it.name, c: it.c, v: it.v });
 function addText(text) {
   const parts = text.trim().split(/\s*(?:,|\bund\b)\s*/i).filter(Boolean);
+  if (mirrorOn()) { if (parts.length) sendReqs(parts.map(p => req('add', null, { n: p.charAt(0).toUpperCase() + p.slice(1) }))); return; }
   const ch = {};
   parts.forEach((p, i) => {
     const id = 'o' + (Date.now() + i).toString(36) + Math.floor(100 + Math.random() * 900);
@@ -62,12 +88,13 @@ function addText(text) {
   });
   if (parts.length) put(ch);
 }
-const toggle = (it) => put({ ['item:' + it.id]: itemJson({ ...it, c: !it.c, v: it.v + 1 }) });
+const toggle = (it) => mirrorOn() ? sendReqs([req(it.c ? 'undo' : 'done', it)]) : put({ ['item:' + it.id]: itemJson({ ...it, c: !it.c, v: it.v + 1 }) });
 function setQty(it, n) {
   const [, base] = qty(it.name); n = Math.max(1, Math.min(99, n));
+  if (mirrorOn()) return sendReqs([req('ren', it, { to: n > 1 ? n + 'x ' + base : base })]);
   put({ ['item:' + it.id]: itemJson({ ...it, name: n > 1 ? n + 'x ' + base : base, v: it.v + 1 }) });
 }
-function clearDone(m) { const ch = {}; m.items.filter(i => i.c).forEach(i => { ch['item:' + i.id] = DELETED; }); put(ch); }
+function clearDone(m) { if (mirrorOn()) return sendReqs(m.items.filter(i => i.c).map(i => req('del', i))); const ch = {}; m.items.filter(i => i.c).forEach(i => { ch['item:' + i.id] = DELETED; }); put(ch); }
 
 // ---------- Ansichten ----------
 const logo = `<img class="logo" src="icon-192.png" alt="">`;
@@ -137,6 +164,7 @@ function render() {
   };
   $app.innerHTML = head(`${open} offen · Familie ${esc(pretty(code))}`) +
     (msg ? `<p class="err small">${esc(msg)}</p>` : '') +
+    (mirrorOn() ? `<p class="muted small">🗣️ Eure Liste läuft über Alexa. Änderungen hier kommen bei Alexa an, sobald FuchsPlan auf einem Android-Handy mit Alexa offen ist.${myReqs().length ? ' · ' + myReqs().length + ' wartet' : ''}</p>` : '') +
     (m.shops.length ? `<div class="card"><div class="muted small" style="margin-bottom:8px">Ich bin gerade bei …</div><div class="chips">
       <button class="chip" data-shop="" aria-pressed="${!shop}">✖ Kein Markt</button>
       ${m.shops.map(s => `<button class="chip" data-shop="${esc(s.id)}" aria-pressed="${shop && shop.id === s.id}">${esc(s.name)}</button>`).join('')}
